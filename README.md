@@ -1,1 +1,18 @@
 # component-card
+
+## install
+
+```shell
+pnpm add @neko_vecter/component-cards
+```
+
+## Example
+
+```mdx
+import { ConfigFileCard } from "@neko_vecter/component-cards"
+
+<ConfigFileCard
+    fileUrl="url"
+    fileName="file name"
+/>
+```
