@@ -1,7 +1,11 @@
 {
-  "name": "component-cards",
+  "name": "@neko_vecter/component-cards",
   "version": "0.1.0",
   "description": "component cards",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Neko-vecter/component-cards.git"
+  },
   "type": "module",
   "files": [
     "dist"
