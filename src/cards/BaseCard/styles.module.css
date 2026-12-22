@@ -1,0 +1,25 @@
+.card {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--spacing, 0.25rem) * 3);
+    min-width: 0;
+    border: 1px solid var(--card-frame-border, var(--card-border));
+    border-radius: var(--radius-xl, 0.75rem);
+    background-color: var(--card-frame-surface, var(--card-surface));
+    padding: calc(var(--spacing, 0.25rem) * 4);
+    transition:
+        background-color 150ms,
+        border-color 150ms;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        --card-frame-border: var(--card-border-hover);
+        --card-frame-surface: var(--card-surface-hover);
+    }
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--card-accent);
+    outline-offset: 2px;
+}
