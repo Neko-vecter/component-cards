@@ -1,16 +1,16 @@
 import { CircuitBoard } from "lucide-react";
-import { BaseCard } from "../BaseCard/index.js";
+import { BaseCard, type BaseCardProps } from "../BaseCard/index.js";
 
-export interface SchematicCardProps {
+export interface SchematicCardProps extends Omit<BaseCardProps, "href" | "icon" | "children"> {
     /** Direct URL to the schematic file. */
     fileUrl: string;
     /** Name shown on the card. */
     fileName: string;
 }
 
-export function SchematicCard({ fileUrl, fileName }: SchematicCardProps) {
+export function SchematicCard({ fileUrl, fileName, ...props }: SchematicCardProps) {
     return (
-        <BaseCard href={fileUrl} icon={<CircuitBoard aria-hidden="true" />}>
+        <BaseCard {...props} href={fileUrl} icon={<CircuitBoard aria-hidden="true" />}>
             <span className="block text-sm font-medium leading-5">
                 Schematic File
             </span>

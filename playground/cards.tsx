@@ -26,7 +26,9 @@ interface CardField extends CardFieldOptions {
 }
 
 type CardFields<Props> = {
-    [Name in keyof Props]-?: string extends Props[Name] ? CardFieldOptions : never;
+    [Name in keyof Props]-?: string extends Props[Name]
+        ? CardFieldOptions
+        : never;
 };
 
 interface CardConfig<Fields> {
@@ -34,7 +36,10 @@ interface CardConfig<Fields> {
     label: string;
     fields: Fields;
     supportsLinkTarget?: boolean;
-    render: (value: (name: keyof Fields & string) => string, target: LinkTarget) => ReactNode;
+    render: (
+        value: (name: keyof Fields & string) => string,
+        target: LinkTarget,
+    ) => ReactNode;
 }
 
 export interface PlaygroundCard {
@@ -42,7 +47,10 @@ export interface PlaygroundCard {
     label: string;
     fields: readonly CardField[];
     supportsLinkTarget?: boolean;
-    render: (values: Readonly<Partial<Record<string, string>>>, target: LinkTarget) => ReactNode;
+    render: (
+        values: Readonly<Partial<Record<string, string>>>,
+        target: LinkTarget,
+    ) => ReactNode;
 }
 
 function defineCard<Fields extends Record<string, CardFieldOptions>>(
@@ -50,9 +58,15 @@ function defineCard<Fields extends Record<string, CardFieldOptions>>(
 ): PlaygroundCard {
     return {
         ...config,
-        fields: Object.entries(config.fields).map(([name, field]) => ({ name, ...field })),
+        fields: Object.entries(config.fields).map(([name, field]) => ({
+            name,
+            ...field,
+        })),
         render: (values, target) =>
-            config.render((name) => values[name] ?? config.fields[name].defaultValue, target),
+            config.render(
+                (name) => values[name] ?? config.fields[name].defaultValue,
+                target,
+            ),
     };
 }
 
@@ -67,7 +81,9 @@ export const cards = [
                 control: "url",
             },
             fileName: { label: "File name", defaultValue: "config.json" },
-        } satisfies CardFields<ConfigFileCardProps>,
+        } satisfies CardFields<
+            Pick<ConfigFileCardProps, "fileUrl" | "fileName">
+        >,
         render: (value) => (
             <ConfigFileCard
                 fileUrl={value("fileUrl") || "#"}
@@ -85,7 +101,9 @@ export const cards = [
                 control: "url",
             },
             fileName: { label: "File name", defaultValue: "schematic.pdf" },
-        } satisfies CardFields<SchematicCardProps>,
+        } satisfies CardFields<
+            Pick<SchematicCardProps, "fileUrl" | "fileName">
+        >,
         render: (value) => (
             <SchematicCard
                 fileUrl={value("fileUrl") || "#"}
@@ -104,7 +122,9 @@ export const cards = [
                 control: "url",
             },
             fileName: { label: "File name", defaultValue: "model.stl" },
-        } satisfies CardFields<Model3DCardProps>,
+        } satisfies CardFields<
+            Pick<Model3DCardProps, "fileType" | "fileUrl" | "fileName">
+        >,
         render: (value) => (
             <Model3DCard
                 fileType={value("fileType")}
@@ -117,13 +137,16 @@ export const cards = [
         id: "github",
         label: "GitHub",
         fields: {
-            repo: { label: "Repository (owner/repo)", defaultValue: "Neko-vecter/meow-comment" },
+            repo: {
+                label: "Repository (owner/repo)",
+                defaultValue: "Neko-vecter/meow-comment",
+            },
             description: {
                 label: "Description",
                 defaultValue: "Simple comment component",
                 control: "textarea",
             },
-        } satisfies CardFields<GitHubCardProps>,
+        } satisfies CardFields<Pick<GitHubCardProps, "repo" | "description">>,
         render: (value) => (
             <GitHubCard
                 repo={value("repo").trim() || "owner/repository"}
@@ -136,7 +159,11 @@ export const cards = [
         label: "BaseCard",
         supportsLinkTarget: true,
         fields: {
-            children: { label: "Content", defaultValue: "Card content", control: "textarea" },
+            children: {
+                label: "Content",
+                defaultValue: "Card content",
+                control: "textarea",
+            },
             href: {
                 label: "Link URL",
                 defaultValue: "",

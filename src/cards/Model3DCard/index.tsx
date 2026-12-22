@@ -1,7 +1,7 @@
 import { BoxDashed } from "lucide-react";
-import { BaseCard } from "../BaseCard/index.js";
+import { BaseCard, type BaseCardProps } from "../BaseCard/index.js";
 
-export interface Model3DCardProps {
+export interface Model3DCardProps extends Omit<BaseCardProps, "href" | "icon" | "children"> {
     /** Model format, such as STEP, STL, or 3MF. */
     fileType: string;
     /** Direct URL to the model file. */
@@ -23,9 +23,9 @@ function Model3DCardContent({ fileType, fileName }: Pick<Model3DCardProps, "file
     );
 }
 
-export function Model3DCard({ fileType, fileUrl, fileName }: Model3DCardProps) {
+export function Model3DCard({ fileType, fileUrl, fileName, ...props }: Model3DCardProps) {
     return (
-        <BaseCard href={fileUrl} icon={<BoxDashed aria-hidden="true" />}>
+        <BaseCard {...props} href={fileUrl} icon={<BoxDashed aria-hidden="true" />}>
             <Model3DCardContent fileType={fileType} fileName={fileName} />
         </BaseCard>
     );

@@ -1,16 +1,16 @@
 import { FileCog } from "lucide-react";
-import { BaseCard } from "../BaseCard/index.js";
+import { BaseCard, type BaseCardProps } from "../BaseCard/index.js";
 
-export interface ConfigFileCardProps {
+export interface ConfigFileCardProps extends Omit<BaseCardProps, "href" | "icon" | "children"> {
     /** Direct URL to the configuration file. */
     fileUrl: string;
     /** Name shown on the card. */
     fileName: string;
 }
 
-export function ConfigFileCard({ fileUrl, fileName }: ConfigFileCardProps) {
+export function ConfigFileCard({ fileUrl, fileName, ...props }: ConfigFileCardProps) {
     return (
-        <BaseCard href={fileUrl} icon={<FileCog aria-hidden="true" />}>
+        <BaseCard {...props} href={fileUrl} icon={<FileCog aria-hidden="true" />}>
             <span className="block text-sm font-medium leading-5">
                 Configuration File
             </span>

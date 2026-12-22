@@ -1,7 +1,7 @@
 import { GitFork } from "lucide-react";
-import { BaseCard } from "../BaseCard/index.js";
+import { BaseCard, type BaseCardProps } from "../BaseCard/index.js";
 
-export interface GitHubCardProps {
+export interface GitHubCardProps extends Omit<BaseCardProps, "href" | "icon" | "children"> {
     /** Repository in owner/repo format. */
     repo: string;
     /** Optional short description shown below the repository name. */
@@ -23,12 +23,13 @@ function GitHubCardContent({ repo, description }: GitHubCardProps) {
     );
 }
 
-export function GitHubCard({ repo, description }: GitHubCardProps) {
+export function GitHubCard({ repo, description, ...props }: GitHubCardProps) {
     const repository = repo.trim();
     const path = repository.split("/").map(encodeURIComponent).join("/");
 
     return (
         <BaseCard
+            {...props}
             href={`https://github.com/${path}`}
             icon={<GitFork aria-hidden="true" />}
         >
