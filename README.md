@@ -1,6 +1,6 @@
 # component-card
 
-## install
+## Install
 
 ```shell
 pnpm add @neko_vecter/component-cards
@@ -14,5 +14,7 @@ import { ConfigFileCard } from "@neko_vecter/component-cards"
 <ConfigFileCard
     fileUrl="url"
     fileName="file name"
+    className=""
+    style={{ width: "100%", maxWidth: 480 }}
 />
 ```
