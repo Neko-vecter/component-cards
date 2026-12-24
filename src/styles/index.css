@@ -5,7 +5,6 @@
 @theme inline {
     --color-card-surface: var(--card-surface);
     --color-card-surface-hover: var(--card-surface-hover);
-    --color-card-icon-surface: var(--card-icon-surface);
     --color-card-border: var(--card-border);
     --color-card-border-hover: var(--card-border-hover);
     --color-card-foreground: var(--card-foreground);
@@ -15,10 +14,8 @@
 
 :root {
     --card-surface: #ffffff;
-    --card-surface-hover: #fafafa;
-    --card-icon-surface: #ffffff;
-    --card-border: #e5e7eb;
-    --card-border-hover: #d1d5db;
+    --card-border: #e4e4e7;
+    --card-border-hover: #71717a;
     --card-foreground: #111827;
     --card-muted: #6b7280;
     --card-accent: #2563eb;
@@ -27,11 +24,9 @@
 :root.dark,
 :root[data-theme="dark"],
 .dark {
-    --card-surface: #111214;
-    --card-surface-hover: #17181b;
-    --card-icon-surface: #17181b;
+    --card-surface: #09090b;
     --card-border: #2c2e33;
-    --card-border-hover: #41444b;
+    --card-border-hover: #a1a1aa;
     --card-foreground: #f3f4f6;
     --card-muted: #9ca3af;
     --card-accent: #60a5fa;
@@ -39,11 +34,9 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not(.light):not([data-theme="light"]) {
-        --card-surface: #111214;
-        --card-surface-hover: #17181b;
-        --card-icon-surface: #17181b;
+        --card-surface: #09090b;
         --card-border: #2c2e33;
-        --card-border-hover: #41444b;
+        --card-border-hover: #a1a1aa;
         --card-foreground: #f3f4f6;
         --card-muted: #9ca3af;
         --card-accent: #60a5fa;

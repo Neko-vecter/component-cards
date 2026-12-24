@@ -16,7 +16,6 @@
 @media (hover: hover) {
     .card:hover {
         --card-frame-border: var(--card-border-hover);
-        --card-frame-surface: var(--card-surface-hover);
     }
 }
 
