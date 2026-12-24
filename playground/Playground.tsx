@@ -100,6 +100,12 @@ export function Playground() {
                         <h2>Card Preview</h2>
                         <div className="card-preview">{card.render(values, target)}</div>
                     </section>
+
+                    <section className="section">
+                        <h2>Two-card Layouts</h2>
+                        {cards[0].render(edits[cards[0].id] ?? {}, target)}
+                        {cards[1].render(edits[cards[1].id] ?? {}, target)}
+                    </section>
                 </div>
 
                 <aside className="side-column">

@@ -128,9 +128,6 @@ select {
     border-color: #9ca3af;
     outline: 2px solid transparent;
 }
-.card-preview {
-    max-width: 440px;
-}
 .card-option {
     display: flex;
     width: 100%;
